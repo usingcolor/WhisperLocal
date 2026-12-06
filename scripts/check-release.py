@@ -22,8 +22,16 @@ def check(root, tag=None):
     headings = re.findall(r"^## (\S+)", notes, re.M)
     if not headings or headings[0] != version or headings.count(version) != 1:
         raise ValueError(f"release notes must start with exactly one ## {version} section")
-    if "{{SIGNING_SECTION}}" not in notes:
-        raise ValueError("release notes need the signing placeholder")
+    if notes.count("{{SIGNING_SECTION}}") != 1:
+        raise ValueError("release notes need exactly one {{SIGNING_SECTION}} placeholder")
+    # The release workflow writes the signing paragraph from what the build did.
+    preamble = re.split(r"^## ", notes, maxsplit=1, flags=re.M)[0]
+    if re.search(r"Apple-notarized|ad-hoc signed", preamble, re.I):
+        raise ValueError("release notes hand-write the signing state; leave it to {{SIGNING_SECTION}}")
+    # Maintainer notes in HTML comments are stripped from the release page and go
+    # stale unseen here; keep them in issues or next to the code they concern.
+    if "<!--" in notes:
+        raise ValueError("release notes carry an HTML comment; move maintainer notes out")
 
     readme = (root / "README.md").read_text()
     links = re.findall(r"releases/download/v[0-9.]+/WhisperLocal-[0-9.]+-arm64\.dmg", readme)

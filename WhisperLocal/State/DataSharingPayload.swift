@@ -28,7 +28,17 @@ struct DataSharingPrivacyPolicy: Codable, Equatable {
 /// is taken out of it on the Mac before it leaves, and the requests to the
 /// server. `DataSharingStore` keeps the consent, the queue and the uploads.
 enum DataSharing {
-    // Keep volunteer submissions out of 0.2.5, including installs with old consent.
+    // Dev only, including installs with old consent (DataSharingTests and
+    // DocumentedBehaviourTests hold the gate). Before it can leave Dev:
+    // - bind token, enrollment and consent to one server origin; re-enroll on change
+    //   and refuse redirects to another origin;
+    // - a consent version change requires renewed opt-in;
+    // - cancel in-flight uploads when consent, redaction, exclusions or deletion
+    //   change, and let Stop Sharing work while busy (delayed-server tests);
+    // - the real service's access control, export, erasure and retention, backups
+    //   included — the localhost test server certifies none of it;
+    // - measure redaction per language (Korean names survive today) and default to
+    //   manual review; keep training consent separate downstream.
     static var isEnabled: Bool { isEnabled(bundleID: AppIdentity.bundleID) }
 
     static func isEnabled(bundleID: String) -> Bool {

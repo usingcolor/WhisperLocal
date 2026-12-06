@@ -8,6 +8,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
 base="${BASE:-63b5278}"
 eval_dir="${EVAL_DIR:?set EVAL_DIR}"
+# Claude Code keys a project's memory folder by its path with "/" as "-".
 memory="${MEMORY_DIR:-$HOME/.claude/projects/${repo//\//-}/memory}"
 mkdir -p "$eval_dir/conditions"
 

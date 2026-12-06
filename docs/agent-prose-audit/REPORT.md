@@ -62,7 +62,7 @@ fails a mutated copy).
 
 ## 3. Ablation
 
-Run 6 December 2026 exactly as pre-registered (`951e578`): 18 fresh `claude -p`
+Run 6 December 2026 exactly as pre-registered (`ad63d7b`): 18 fresh `claude -p`
 sessions (Sonnet), each in a remote-less clone that differs only in `CLAUDE.md`;
 graded by hidden probe tests plus a blinded Opus judge. Raw results:
 [scorecard.json](scorecard.json). Agent cost $2.48 in all, 59–104 s per run.

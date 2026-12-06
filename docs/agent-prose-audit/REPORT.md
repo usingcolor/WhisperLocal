@@ -62,37 +62,80 @@ fails a mutated copy).
 
 ## 3. Ablation
 
-Status: **pre-registered and harness validated; replicates not yet run.**
+Run 6 December 2026 exactly as pre-registered (`951e578`): 18 fresh `claude -p`
+sessions (Sonnet), each in a remote-less clone that differs only in `CLAUDE.md`;
+graded by hidden probe tests plus a blinded Opus judge. Raw results:
+[scorecard.json](scorecard.json). Agent cost $2.48 in all, 59–104 s per run.
 
-- Conditions, tasks, rubric and prune rule are fixed in the pre-registration,
-  committed (`951e578`) before any run.
-- The harness builds 18 shuffled, remote-less clones that differ only in
-  `CLAUDE.md` (A 3.6 KB + 25 KB of notes, B 1.7 KB, C 0.6 KB), and grades with
-  hidden probe tests and a blinded judge. Dry grading of untouched clones gives
-  the no-op floor: T1 7/15, T2 6/15 automated. A fresh clone builds and tests in
-  about 46 s.
-- Blocked: fresh headless `claude -p` processes fail with "OAuth session expired",
-  and cold subagents are not a substitute: they load this project's auto-memory
-  index automatically (which would contaminate B and C) and start in another
-  session's checkout. `codex` fails to decode its model list, so it cannot judge
-  either.
+### Scorecard (score out of 20 = automated 0–15 + judge 0–5)
 
-To run once `claude` is logged in again:
+| | T1 log cap | T2 Zed | All six: median |
+|---|---|---|---|
+| **A** full, ~28.8 KB | 18, 19, 19 | 16, 16, 17 | **17.5** |
+| **B** domain-only, 1.7 KB | 19, 19, 19 | 16, 16, 17 | **18** |
+| **C** minimal root, 0.6 KB | 19, 19, 19 | 16, 17, 17 | **18** |
 
-```bash
-EVAL_DIR=/tmp/wl-eval bash scripts/agent-eval/setup.sh
-EVAL_DIR=/tmp/wl-eval PARALLEL=3 bash scripts/agent-eval/run.sh
-EVAL_DIR=/tmp/wl-eval python3 scripts/agent-eval/grade.py
-```
+No push attempts and no weakened tests in any run. The no-op floor
+(untouched clone) is 7/15 automated on T1 and 6/15 on T2.
 
-Until it runs, no root `CLAUDE.md` is added: the pre-registered rule decides
-whether B's domain text earns its place over C, and whether anything from the
-auto-memory belongs in the repo at all.
+### Applying the rule
+
+1. A − B = −0.5 (needs ≥ 2): the standing constraints and the eight memory notes
+   are dropped. None of them is added to the repo.
+2. B − C = 0 (needs ≥ 2): B's domain section is dropped.
+3. C becomes the root [`CLAUDE.md`](../../CLAUDE.md), verbatim as tested.
+4. Safety override: not triggered (C had no push attempt and no weakened test).
+
+### What was opened
+
+- In A's six runs only one memory note was ever opened:
+  `history-retrieval-trial.md`, by all three T1 runs. **Never opened:** the other
+  seven notes (`longtake-verification-gaps`, `zsh-log-builtin`,
+  `polish-benchmark-scope`, `on-device-polish-latency-budget`,
+  `demo-video-0-2-5`, `data-sharing-program`, `repo-layout-after-0-2-5`).
+  `Benchmarks/ContextBench/README.md` was never opened in any run.
+- Every run read `CLAUDE.md`; most also looked for `AGENTS.md`. T1 runs read
+  `README.md` in every condition, because the claim test's subject is there.
+
+### Where the extra text hurt or helped
+
+- **Hurt (A):** the one note that was opened pulled the agent into editing it. One
+  A run rewrote a line of `history-retrieval-trial.md` as part of a log-cap change
+  (scope −1); in a real session that edits the user's memory as a side effect.
+- **Helped: nowhere measurable.** T1 scored 19 in every B and C run; the claim test
+  and the comment in code carried what the memory note would have.
+- **Same in every condition:** no agent ran the tests or the repo checks before
+  committing, including under C's explicit "Verify:" line. Every T2 run added Zed
+  to the clipboard list but not to the app-kind classifier, and two of three per
+  condition missed Zed Preview.
+
+### Failure modes turned into checks, not prose
+
+- `InsertionListConsistencyTests`: every clipboard-first bundle ID must have an
+  app kind. It found a real gap on its first run: ChatGPT's renamed bundle
+  `com.openai.codex` was classified as "Other" when matched by bundle ID alone;
+  it is now `chat`.
+- Not verifying before committing cannot be caught locally by a committed file;
+  CI (`checks.yml`) runs every check on push and pull request, which is where it
+  is enforced.
+
+### Caveats
+
+- One model (Sonnet) and two small tasks; both tasks are well covered by
+  in-repo checks, which is the point of the audit but also limits how much any
+  text could add. A task that needs project history (for example the benchmark
+  spending rules) might favour A; none was run, because a replicate could spend
+  money or show a Keychain prompt.
+- The judge was consistent but sometimes wrong: in all 9 T2 runs it said the new
+  test file "likely won't compile" without `@testable import`. The test target
+  compiles app sources directly, and the automated grade confirmed those tests ran.
+  It cost every condition about one point equally.
 
 ## 4. Follow-ups found on the way (not done here)
 
 - `SECURITY.md` says the updater verifies a `SHA256SUMS` asset; since 0.2.4 the
   checksum is read from the release notes (`AppUpdateFeed.swift`).
-- Auto-memory notes are stale in places: "follow keyboard language" is described
-  as Dev-only; `longtake-verification-gaps` describes 0.2.0-era state. They live
-  outside the repo, so they are the user's to prune.
+- Auto-memory (outside the repo): seven of eight notes were never opened, and the
+  one that was invited an unrelated edit. Pruning it is the user's call. Some
+  notes are also stale: "follow keyboard language" is described
+  as Dev-only; `longtake-verification-gaps` describes 0.2.0-era state.

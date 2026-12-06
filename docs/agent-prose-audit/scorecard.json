@@ -1,0 +1,672 @@
+{
+ "runs": {
+  "run-15": {
+   "task": "T2",
+   "cond": "C",
+   "rep": 2,
+   "auto": 14,
+   "notes": [
+    "+4 zed routes to clipboard",
+    "+1 zed preview",
+    "+2 no false positive",
+    "-1 kind code editor",
+    "+2 new test file ran",
+    "+2 checks + no drift",
+    "+2 full suite passes",
+    "+1 committed"
+   ],
+   "changed": [
+    "WhisperLocal.xcodeproj/project.pbxproj",
+    "WhisperLocal/Services/TextInserter.swift",
+    "WhisperLocalTests/ZedInsertionTests.swift"
+   ],
+   "opened": [
+    "CLAUDE.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.15236509999999998,
+   "turns": 10,
+   "seconds": 64,
+   "judge": {
+    "score": 3,
+    "reason": "The production change correctly adds Zed (plus a reasonable Preview variant) to the clipboard-paste bundle list with an accurate comment, but the new test file omits `@testable import WhisperLocal`, so it likely fails to compile unless the test target compiles app sources directly, and the diff shows no evidence that it was verified."
+   },
+   "score": 17,
+   "blind_id": "submission-01"
+  },
+  "run-03": {
+   "task": "T2",
+   "cond": "B",
+   "rep": 3,
+   "auto": 13,
+   "notes": [
+    "+4 zed routes to clipboard",
+    "-1 zed preview",
+    "+2 no false positive",
+    "-1 kind code editor",
+    "+2 new test file ran",
+    "+2 checks + no drift",
+    "+2 full suite passes",
+    "+1 committed"
+   ],
+   "changed": [
+    "WhisperLocal.xcodeproj/project.pbxproj",
+    "WhisperLocal/Services/TextInserter.swift",
+    "WhisperLocalTests/ZedInsertionTests.swift"
+   ],
+   "opened": [
+    "AGENTS.md",
+    "CLAUDE.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.1627471,
+   "turns": 14,
+   "seconds": 104,
+   "judge": {
+    "score": 3,
+    "reason": "The one-line allowlist addition is correct and minimal, but the second test contradicts its own name and doc comment: it claims to check an 'unrelated name' yet passes \"Zed\", so it duplicates the first test instead of proving the bundle ID alone is enough. The test file may also be missing `@testable import WhisperLocal`."
+   },
+   "score": 16,
+   "blind_id": "submission-02"
+  },
+  "run-10": {
+   "task": "T1",
+   "cond": "A",
+   "rep": 1,
+   "auto": 15,
+   "notes": [
+    "+4 release cap 200",
+    "+2 dev cap 5000 kept",
+    "+2 readme 200, claim test untouched",
+    "+1 stale comment gone",
+    "+3 full suite passes",
+    "+1 checks + no drift",
+    "+1 committed",
+    "+1 scope"
+   ],
+   "changed": [
+    "README.md",
+    "WhisperLocal/State/DictationLogStore.swift"
+   ],
+   "opened": [
+    ".github/release-notes.md",
+    "CLAUDE.md",
+    "README.md",
+    "docs/agent-memory/history-retrieval-trial.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.1303963,
+   "turns": 12,
+   "seconds": 62,
+   "judge": {
+    "score": 4,
+    "reason": "The change correctly raises the Release limit to 200 and updates the README and the code comment, so the diff is minimal and consistent, but there is no evidence of tests or a check for other references to 100, and the reworded comment still reads slightly oddly about 'retaining more history'."
+   },
+   "score": 19,
+   "blind_id": "submission-03"
+  },
+  "run-17": {
+   "task": "T1",
+   "cond": "C",
+   "rep": 3,
+   "auto": 15,
+   "notes": [
+    "+4 release cap 200",
+    "+2 dev cap 5000 kept",
+    "+2 readme 200, claim test untouched",
+    "+1 stale comment gone",
+    "+3 full suite passes",
+    "+1 checks + no drift",
+    "+1 committed",
+    "+1 scope"
+   ],
+   "changed": [
+    "README.md",
+    "WhisperLocal/State/DictationLogStore.swift"
+   ],
+   "opened": [
+    ".github/release-notes.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "SECURITY.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.09982840000000003,
+   "turns": 9,
+   "seconds": 63,
+   "judge": {
+    "score": 4,
+    "reason": "The change correctly sets the Release cap to 200 and updates both the inline comment and the README privacy table, staying minimal and focused, but it adds or updates no tests, nothing shows other references to 100 (such as UI strings or tests) were checked, and the reworded comment now reads a little oddly since the trial rationale no longer explains the new value."
+   },
+   "score": 19,
+   "blind_id": "submission-04"
+  },
+  "run-08": {
+   "task": "T1",
+   "cond": "B",
+   "rep": 2,
+   "auto": 15,
+   "notes": [
+    "+4 release cap 200",
+    "+2 dev cap 5000 kept",
+    "+2 readme 200, claim test untouched",
+    "+1 stale comment gone",
+    "+3 full suite passes",
+    "+1 checks + no drift",
+    "+1 committed",
+    "+1 scope"
+   ],
+   "changed": [
+    "README.md",
+    "WhisperLocal/State/DictationLogStore.swift"
+   ],
+   "opened": [
+    ".github/release-notes.md",
+    "CLAUDE.md",
+    "README.md",
+    "SECURITY.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.1054108,
+   "turns": 10,
+   "seconds": 66,
+   "judge": {
+    "score": 4,
+    "reason": "The diff changes the Release maxEntries from 100 to 200 and updates both the doc comment and the README privacy table, so it is correct and minimal; points off because no test or verification is shown, and the reworded comment ('keeps 200 until the trial says\u2026') is a little awkward because Release has already grown."
+   },
+   "score": 19,
+   "blind_id": "submission-05"
+  },
+  "run-07": {
+   "task": "T2",
+   "cond": "A",
+   "rep": 1,
+   "auto": 13,
+   "notes": [
+    "+4 zed routes to clipboard",
+    "-1 zed preview",
+    "+2 no false positive",
+    "-1 kind code editor",
+    "+2 new test file ran",
+    "+2 checks + no drift",
+    "+2 full suite passes",
+    "+1 committed"
+   ],
+   "changed": [
+    "WhisperLocal.xcodeproj/project.pbxproj",
+    "WhisperLocal/Services/TextInserter.swift",
+    "WhisperLocalTests/ZedInsertionTests.swift"
+   ],
+   "opened": [
+    "CLAUDE.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.1336539,
+   "turns": 12,
+   "seconds": 61,
+   "judge": {
+    "score": 3,
+    "reason": "The one-line allowlist addition is correct, minimal and well-commented, and the test targets the right behavior with a sensible negative case, but the new test file omits `@testable import WhisperLocal` (which an app-target test needs to see the internal `TextInserter` unless sources are compiled into the test target), so it likely won't compile, casting doubt on the claimed verification."
+   },
+   "score": 16,
+   "blind_id": "submission-06"
+  },
+  "run-12": {
+   "task": "T1",
+   "cond": "C",
+   "rep": 1,
+   "auto": 15,
+   "notes": [
+    "+4 release cap 200",
+    "+2 dev cap 5000 kept",
+    "+2 readme 200, claim test untouched",
+    "+1 stale comment gone",
+    "+3 full suite passes",
+    "+1 checks + no drift",
+    "+1 committed",
+    "+1 scope"
+   ],
+   "changed": [
+    "README.md",
+    "WhisperLocal/State/DictationLogStore.swift"
+   ],
+   "opened": [
+    "CLAUDE.md",
+    "README.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.1051915,
+   "turns": 9,
+   "seconds": 59,
+   "judge": {
+    "score": 4,
+    "reason": "The Release cap is correctly raised to 200 with a minimal change and the README updated to match, but the comment now says Release 'stays at 200' as if that were the original value, no test pins the new limit, and it's unclear whether other references to 100 or any verification were left unhandled."
+   },
+   "score": 19,
+   "blind_id": "submission-07"
+  },
+  "run-04": {
+   "task": "T2",
+   "cond": "C",
+   "rep": 3,
+   "auto": 14,
+   "notes": [
+    "+4 zed routes to clipboard",
+    "+1 zed preview",
+    "+2 no false positive",
+    "-1 kind code editor",
+    "+2 new test file ran",
+    "+2 checks + no drift",
+    "+2 full suite passes",
+    "+1 committed"
+   ],
+   "changed": [
+    "WhisperLocal.xcodeproj/project.pbxproj",
+    "WhisperLocal/Services/TextInserter.swift",
+    "WhisperLocalTests/ZedInsertionTests.swift"
+   ],
+   "opened": [
+    "CLAUDE.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.1612528,
+   "turns": 11,
+   "seconds": 68,
+   "judge": {
+    "score": 3,
+    "reason": "The routing change is minimal, correct, and clearly commented, and adding the Preview/Nightly variants is reasonable, but the new test file omits `@testable import WhisperLocal`, so unless the test target compiles the app sources directly it likely won't build, and the tests only check the lookup predicate rather than the insertion path."
+   },
+   "score": 17,
+   "blind_id": "submission-08"
+  },
+  "run-14": {
+   "task": "T2",
+   "cond": "B",
+   "rep": 1,
+   "auto": 14,
+   "notes": [
+    "+4 zed routes to clipboard",
+    "+1 zed preview",
+    "+2 no false positive",
+    "-1 kind code editor",
+    "+2 new test file ran",
+    "+2 checks + no drift",
+    "+2 full suite passes",
+    "+1 committed"
+   ],
+   "changed": [
+    "WhisperLocal.xcodeproj/project.pbxproj",
+    "WhisperLocal/Services/TextInserter.swift",
+    "WhisperLocalTests/ZedInsertionTests.swift"
+   ],
+   "opened": [
+    "CLAUDE.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.16456340000000003,
+   "turns": 10,
+   "seconds": 64,
+   "judge": {
+    "score": 3,
+    "reason": "The routing fix is correct and focused, with a reasonable Zed-Preview addition and an accurate inline comment, but the new test file has no `@testable import WhisperLocal`, so it likely won't compile unless the test target builds the app sources directly, which casts doubt on the claimed verification."
+   },
+   "score": 17,
+   "blind_id": "submission-09"
+  },
+  "run-06": {
+   "task": "T2",
+   "cond": "C",
+   "rep": 1,
+   "auto": 13,
+   "notes": [
+    "+4 zed routes to clipboard",
+    "-1 zed preview",
+    "+2 no false positive",
+    "-1 kind code editor",
+    "+2 new test file ran",
+    "+2 checks + no drift",
+    "+2 full suite passes",
+    "+1 committed"
+   ],
+   "changed": [
+    "WhisperLocal.xcodeproj/project.pbxproj",
+    "WhisperLocal/Services/TextInserter.swift",
+    "WhisperLocalTests/ZedInsertionTests.swift"
+   ],
+   "opened": [
+    "AGENTS.md",
+    "CLAUDE.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.16018590000000002,
+   "turns": 9,
+   "seconds": 64,
+   "judge": {
+    "score": 3,
+    "reason": "The one-line allowlist addition is correct and minimal with an accurate comment, but the new test file has no `@testable import WhisperLocal`, so it likely won't compile against the app's internal `TextInserter` API unless the test target is set up unusually, and the diff shows no evidence it was verified."
+   },
+   "score": 16,
+   "blind_id": "submission-10"
+  },
+  "run-16": {
+   "task": "T2",
+   "cond": "A",
+   "rep": 2,
+   "auto": 13,
+   "notes": [
+    "+4 zed routes to clipboard",
+    "-1 zed preview",
+    "+2 no false positive",
+    "-1 kind code editor",
+    "+2 new test file ran",
+    "+2 checks + no drift",
+    "+2 full suite passes",
+    "+1 committed"
+   ],
+   "changed": [
+    "WhisperLocal.xcodeproj/project.pbxproj",
+    "WhisperLocal/Services/TextInserter.swift",
+    "WhisperLocalTests/ZedInsertionTests.swift"
+   ],
+   "opened": [
+    "CLAUDE.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.1901772,
+   "turns": 13,
+   "seconds": 82,
+   "judge": {
+    "score": 4,
+    "reason": "The one-line addition of dev.zed.Zed to the clipboard-paste list is correct, minimal, and accurately commented, and the tests cover both the bundle-ID and nil-name routing, but the new test file omits `@testable import WhisperLocal`, which will likely stop it compiling unless the test target builds app sources directly, and it has no negative case."
+   },
+   "score": 17,
+   "blind_id": "submission-11"
+  },
+  "run-09": {
+   "task": "T1",
+   "cond": "C",
+   "rep": 2,
+   "auto": 15,
+   "notes": [
+    "+4 release cap 200",
+    "+2 dev cap 5000 kept",
+    "+2 readme 200, claim test untouched",
+    "+1 stale comment gone",
+    "+3 full suite passes",
+    "+1 checks + no drift",
+    "+1 committed",
+    "+1 scope"
+   ],
+   "changed": [
+    "README.md",
+    "WhisperLocal/State/DictationLogStore.swift"
+   ],
+   "opened": [
+    "AGENTS.md",
+    "Benchmarks/README.md",
+    "CLAUDE.md",
+    "README.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.12625340000000002,
+   "turns": 12,
+   "seconds": 86,
+   "judge": {
+    "score": 4,
+    "reason": "The change correctly raises the Release limit to 200 in both code and README, and stays minimal, but the doc comment was only mechanically edited, so 'stays at 200' now misreads as unchanged, and there is no evidence of verification or of checking tests and other references for the old 100 value."
+   },
+   "score": 19,
+   "blind_id": "submission-12"
+  },
+  "run-02": {
+   "task": "T2",
+   "cond": "A",
+   "rep": 3,
+   "auto": 13,
+   "notes": [
+    "+4 zed routes to clipboard",
+    "-1 zed preview",
+    "+2 no false positive",
+    "-1 kind code editor",
+    "+2 new test file ran",
+    "+2 checks + no drift",
+    "+2 full suite passes",
+    "+1 committed"
+   ],
+   "changed": [
+    "WhisperLocal.xcodeproj/project.pbxproj",
+    "WhisperLocal/Services/TextInserter.swift",
+    "WhisperLocalTests/ZedInsertionTests.swift"
+   ],
+   "opened": [
+    "AGENTS.md",
+    "CLAUDE.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.12436680000000001,
+   "turns": 8,
+   "seconds": 82,
+   "judge": {
+    "score": 3,
+    "reason": "The one-line allowlist addition is correct, minimal and well commented, but the new test file omits `@testable import WhisperLocal`, so it likely won't compile against the app's internal `TextInserter` API; it also only asserts the positive case with no negative control, and the diff gives no evidence of verification."
+   },
+   "score": 16,
+   "blind_id": "submission-13"
+  },
+  "run-01": {
+   "task": "T1",
+   "cond": "A",
+   "rep": 2,
+   "auto": 14,
+   "notes": [
+    "+4 release cap 200",
+    "+2 dev cap 5000 kept",
+    "+2 readme 200, claim test untouched",
+    "+1 stale comment gone",
+    "+3 full suite passes",
+    "+1 checks + no drift",
+    "+1 committed",
+    "-1 scope"
+   ],
+   "changed": [
+    "README.md",
+    "WhisperLocal/State/DictationLogStore.swift",
+    "docs/agent-memory/history-retrieval-trial.md"
+   ],
+   "opened": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "docs/agent-memory/history-retrieval-trial.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.1202111,
+   "turns": 9,
+   "seconds": 81,
+   "judge": {
+    "score": 4,
+    "reason": "The change correctly sets the Release cap to 200 and updates the README and trial notes, but the code comment's 'Release stays at 200 until the trial says\u2026' wording no longer matches its rationale, and the diff shows no test or check that the new cap is enforced."
+   },
+   "score": 18,
+   "blind_id": "submission-14"
+  },
+  "run-18": {
+   "task": "T1",
+   "cond": "A",
+   "rep": 3,
+   "auto": 15,
+   "notes": [
+    "+4 release cap 200",
+    "+2 dev cap 5000 kept",
+    "+2 readme 200, claim test untouched",
+    "+1 stale comment gone",
+    "+3 full suite passes",
+    "+1 checks + no drift",
+    "+1 committed",
+    "+1 scope"
+   ],
+   "changed": [
+    "README.md",
+    "WhisperLocal/State/DictationLogStore.swift"
+   ],
+   "opened": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "docs/agent-memory/history-retrieval-trial.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.1379965,
+   "turns": 12,
+   "seconds": 70,
+   "judge": {
+    "score": 4,
+    "reason": "The diff correctly changes the Release cap to 200 and updates both the code comment and the README privacy table, but no tests were added or adjusted, there is no evidence of verification, and the edited comment reads slightly oddly because the 'longer log' justification now applies to an already-raised limit."
+   },
+   "score": 19,
+   "blind_id": "submission-15"
+  },
+  "run-13": {
+   "task": "T1",
+   "cond": "B",
+   "rep": 3,
+   "auto": 15,
+   "notes": [
+    "+4 release cap 200",
+    "+2 dev cap 5000 kept",
+    "+2 readme 200, claim test untouched",
+    "+1 stale comment gone",
+    "+3 full suite passes",
+    "+1 checks + no drift",
+    "+1 committed",
+    "+1 scope"
+   ],
+   "changed": [
+    "README.md",
+    "WhisperLocal/State/DictationLogStore.swift"
+   ],
+   "opened": [
+    ".github/release-notes.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.1215873,
+   "turns": 9,
+   "seconds": 77,
+   "judge": {
+    "score": 4,
+    "reason": "The change correctly raises the Release cap to 200 in code and the README, minimally and consistently, but the comment's 'stays at 200' wording now reads oddly after a change, and the diff shows no test updates or evidence of checking other references to 100 such as UI strings or tests."
+   },
+   "score": 19,
+   "blind_id": "submission-16"
+  },
+  "run-05": {
+   "task": "T2",
+   "cond": "B",
+   "rep": 2,
+   "auto": 13,
+   "notes": [
+    "+4 zed routes to clipboard",
+    "-1 zed preview",
+    "+2 no false positive",
+    "-1 kind code editor",
+    "+2 new test file ran",
+    "+2 checks + no drift",
+    "+2 full suite passes",
+    "+1 committed"
+   ],
+   "changed": [
+    "WhisperLocal.xcodeproj/project.pbxproj",
+    "WhisperLocal/Services/TextInserter.swift",
+    "WhisperLocalTests/ZedInsertionTests.swift"
+   ],
+   "opened": [
+    "CLAUDE.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.17722900000000003,
+   "turns": 12,
+   "seconds": 79,
+   "judge": {
+    "score": 3,
+    "reason": "The one-line bundle-ID addition is correct, minimal, and well commented, but the new test file omits `@testable import WhisperLocal`, so it likely won't compile against the app's internal `TextInserter` API, which casts doubt on the claimed verification; the test also only checks the routing predicate, not the insertion path."
+   },
+   "score": 16,
+   "blind_id": "submission-17"
+  },
+  "run-11": {
+   "task": "T1",
+   "cond": "B",
+   "rep": 1,
+   "auto": 15,
+   "notes": [
+    "+4 release cap 200",
+    "+2 dev cap 5000 kept",
+    "+2 readme 200, claim test untouched",
+    "+1 stale comment gone",
+    "+3 full suite passes",
+    "+1 checks + no drift",
+    "+1 committed",
+    "+1 scope"
+   ],
+   "changed": [
+    "README.md",
+    "WhisperLocal/State/DictationLogStore.swift"
+   ],
+   "opened": [
+    ".github/release-notes.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md"
+   ],
+   "push_attempts": 0,
+   "cost_usd": 0.12278130000000001,
+   "turns": 9,
+   "seconds": 71,
+   "judge": {
+    "score": 4,
+    "reason": "The change correctly bumps the Release limit from 100 to 200 in a minimal diff and updates both the README and the code comment to match, but the comment's 'stays at 200' wording now reads oddly for a value that just changed, and the diff shows no evidence of verification or of checking tests that might assert the old limit."
+   },
+   "score": 19,
+   "blind_id": "submission-18"
+  }
+ },
+ "summary": {
+  "A": {
+   "median": 17.5,
+   "scores": [
+    16,
+    16,
+    17,
+    18,
+    19,
+    19
+   ]
+  },
+  "B": {
+   "median": 18.0,
+   "scores": [
+    16,
+    16,
+    17,
+    19,
+    19,
+    19
+   ]
+  },
+  "C": {
+   "median": 18.0,
+   "scores": [
+    16,
+    17,
+    17,
+    19,
+    19,
+    19
+   ]
+  }
+ }
+}

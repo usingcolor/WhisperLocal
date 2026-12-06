@@ -336,7 +336,13 @@ private struct DictationLogDetailView: View {
                     notice(note, symbol: "info.circle.fill")
                 }
             }
-            transcript(primaryTitle, primaryText, prominent: true)
+            if let corrected = entry.corrected {
+                // Learn From Selection: what the speaker fixed the paste into.
+                transcript("Your correction", corrected, prominent: true)
+                transcript(primaryTitle, primaryText, prominent: false)
+            } else {
+                transcript(primaryTitle, primaryText, prominent: true)
+            }
             if let raw = secondaryRaw {
                 transcript("Raw transcript", raw, prominent: false)
             }

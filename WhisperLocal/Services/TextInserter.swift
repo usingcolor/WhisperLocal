@@ -623,9 +623,13 @@ final class TextInserter {
     /// Four-event ⌘V via HID, posted to the target pid when possible.
     /// Session-tap + flags-on-V-only is ignored by many Electron webviews (Cursor, Slack).
     private func postCommandV(to pid: pid_t?) {
+        postCommand(kVK_ANSI_V, to: pid)
+    }
+
+    private func postCommand(_ key: Int, to pid: pid_t?) {
         let source = CGEventSource(stateID: .hidSystemState)
         let cmd: CGKeyCode = CGKeyCode(kVK_Command)
-        let v: CGKeyCode = CGKeyCode(kVK_ANSI_V)
+        let v: CGKeyCode = CGKeyCode(key)
 
         let cmdDown = CGEvent(keyboardEventSource: source, virtualKey: cmd, keyDown: true)
         let vDown = CGEvent(keyboardEventSource: source, virtualKey: v, keyDown: true)
@@ -679,5 +683,57 @@ final class TextInserter {
         if !items.isEmpty {
             pasteboard.writeObjects(items)
         }
+    }
+}
+
+// MARK: - Reading a selection back
+
+extension TextInserter {
+    /// The text selected in the frontmost app: what the speaker fixed a take
+    /// into, for Learn From Selection. Accessibility first, which leaves the
+    /// clipboard alone; then ⌘C for apps whose text views do not expose a
+    /// selection (Electron, browsers), with the clipboard put back after.
+    @MainActor
+    func readSelection() async -> String? {
+        guard let app = NSWorkspace.shared.frontmostApplication else { return nil }
+        let pid = app.processIdentifier
+        if let text = selectedTextViaAccessibility(pid: pid),
+           !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return text
+        }
+
+        // The shortcut's own ⌃⇧ would ride along on the synthetic ⌘C in some
+        // apps; give the speaker a moment to let go.
+        for _ in 0..<20 {
+            if NSEvent.modifierFlags.intersection([.control, .shift, .option, .command]).isEmpty { break }
+            try? await Task.sleep(nanoseconds: 25_000_000)
+        }
+        let pasteboard = NSPasteboard.general
+        let saved = snapshot(pasteboard)
+        let before = pasteboard.changeCount
+        postCommand(kVK_ANSI_C, to: pid)
+        for _ in 0..<20 {
+            if pasteboard.changeCount != before { break }
+            try? await Task.sleep(nanoseconds: 25_000_000)
+        }
+        let copied = pasteboard.changeCount != before ? pasteboard.string(forType: .string) : nil
+        if pasteboard.changeCount != before {
+            restore(saved, to: pasteboard)
+        }
+        guard let copied, !copied.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return copied
+    }
+
+    private func selectedTextViaAccessibility(pid: pid_t) -> String? {
+        let application = AXUIElementCreateApplication(pid)
+        var focusedRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(application, kAXFocusedUIElementAttribute as CFString, &focusedRef) == .success,
+              let focusedRef else { return nil }
+        let element = focusedRef as! AXUIElement
+        var selectedRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(element, kAXSelectedTextAttribute as CFString, &selectedRef) == .success else {
+            return nil
+        }
+        return selectedRef as? String
     }
 }

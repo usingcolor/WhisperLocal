@@ -39,6 +39,14 @@ struct DictationLogEntry: Identifiable, Codable, Equatable {
     /// takes logged before they were recorded, and polish for no LLM step.
     var speechModel: String? = nil
     var polishModel: String? = nil
+    /// What the speaker turned the pasted text into, read back when they asked
+    /// the app to learn from it. Dev only while correction learning is tried;
+    /// nil when the take was never corrected.
+    var corrected: String? = nil
+    var correctedAt: Date? = nil
+
+    /// The text the speaker ended up wanting: the correction when there is one.
+    var finalText: String { corrected ?? polished }
 
     enum Outcome: String, Codable {
         case success
@@ -123,7 +131,7 @@ final class DictationLogStore: ObservableObject {
     static func example(_ entry: DictationLogEntry) -> RecentDictationExample {
         RecentDictationExample(
             raw: entry.raw.trimmingCharacters(in: .whitespacesAndNewlines),
-            polished: entry.polished.trimmingCharacters(in: .whitespacesAndNewlines),
+            polished: entry.finalText.trimmingCharacters(in: .whitespacesAndNewlines),
             appName: entry.appName
         )
     }
@@ -145,6 +153,25 @@ final class DictationLogStore: ObservableObject {
         guard let index = entries.firstIndex(where: { $0.id == id }) else { return }
         entries[index].autoContextChange = change
         persist()
+    }
+
+    /// Keep what the speaker corrected a take to, so later polish is shown the
+    /// fixed version as the example.
+    func recordCorrection(_ corrected: String, for id: UUID, at date: Date = Date()) {
+        guard let index = entries.firstIndex(where: { $0.id == id }) else { return }
+        entries[index].corrected = corrected
+        entries[index].correctedAt = date
+        persist()
+    }
+
+    /// The newest successful take: the one a correction most likely belongs to.
+    var lastSuccessfulEntry: DictationLogEntry? {
+        entries.first { $0.outcome == .success && !$0.polished.isEmpty }
+    }
+
+    /// Takes the speaker corrected, newest first.
+    func correctedEntries(limit: Int) -> [DictationLogEntry] {
+        Array(entries.lazy.filter { $0.outcome == .success && $0.corrected != nil }.prefix(limit))
     }
 
     func clear() {

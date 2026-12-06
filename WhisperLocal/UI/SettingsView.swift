@@ -69,6 +69,7 @@ struct SettingsView: View {
     @ObservedObject private var models = CloudModelCatalog.shared
     @ObservedObject private var gemma = GemmaMLXPolisher.shared
     @ObservedObject private var termSuggestions = TermSuggestionStore.shared
+    @ObservedObject private var corrections = CorrectionStore.shared
 
     /// General sits first in the sidebar by convention, but Settings opens on the
     /// page people came for.
@@ -846,6 +847,8 @@ struct SettingsView: View {
             Group {
                 if dictionaryDestination == .suggestions {
                     dictionarySuggestionsColumn
+                } else if dictionaryDestination == .learned {
+                    dictionaryLearnedColumn
                 } else {
                     dictionaryWordsColumn
                 }
@@ -871,6 +874,11 @@ struct SettingsView: View {
                     Label("Suggested", systemImage: "text.badge.plus")
                         .badge(termSuggestions.suggestions.count)
                         .tag(DictionaryDestination.suggestions)
+                }
+                if CorrectionLearning.isEnabled {
+                    Label("Learned", systemImage: "graduationcap")
+                        .badge(corrections.rules.count)
+                        .tag(DictionaryDestination.learned)
                 }
                 Text("Every app")
                     .badge(settings.dictionaryWords.count)
@@ -970,6 +978,69 @@ struct SettingsView: View {
             }
         }
         .padding(16)
+    }
+
+    /// Fixes learned from text the speaker corrected and handed back with ⌃⇧L.
+    private var dictionaryLearnedColumn: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Learned from your corrections")
+                .font(.headline)
+            Toggle("Learn from corrections", isOn: $settings.learnFromCorrections)
+            Text("Fix a pasted dictation by hand, select the fixed text and press ⌃⇧L (or use Learn From Selection in the menu). The fixed take becomes a polish example. A name or term fixed the same way in two takes becomes a rule: it is replaced in every take before and after polish, and added to the dictionary.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            let rules = corrections.rules
+            let pending = corrections.pending
+            if rules.isEmpty && pending.isEmpty {
+                Text("Nothing learned yet.")
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 8)
+            } else {
+                List {
+                    if !rules.isEmpty {
+                        Section("Rules") {
+                            ForEach(rules) { rule in
+                                learnedRuleRow(rule, detail: "\(rule.takes) takes") {
+                                    corrections.remove(rule)
+                                }
+                            }
+                        }
+                    }
+                    if !pending.isEmpty {
+                        Section("Seen once") {
+                            ForEach(pending) { rule in
+                                HStack {
+                                    learnedRuleRow(rule, detail: "once") {
+                                        corrections.remove(rule)
+                                    }
+                                    Button("Use now") { corrections.confirm(rule) }
+                                        .buttonStyle(.borderless)
+                                }
+                            }
+                        }
+                    }
+                }
+                .listStyle(.inset)
+            }
+        }
+        .padding(16)
+    }
+
+    @ViewBuilder
+    private func learnedRuleRow(_ rule: LearnedRule, detail: String, remove: @escaping () -> Void) -> some View {
+        HStack {
+            Text(rule.from).foregroundStyle(.secondary)
+            Image(systemName: "arrow.right").font(.caption).foregroundStyle(.tertiary)
+            Text(rule.to)
+            Spacer()
+            Text(detail).font(.caption).foregroundStyle(.secondary)
+            Button(action: remove) {
+                Image(systemName: "minus.circle.fill")
+                    .foregroundStyle(.secondary)
+            }
+            .buttonStyle(.borderless)
+            .help("Forget this fix")
+        }
     }
 
     /// Words the log wrote as names or terms that no dictionary has, after the
@@ -1380,7 +1451,7 @@ struct SettingsView: View {
         case .app(let id):
             let name = settings.appDictionaries.first(where: { $0.id == id })?.appName ?? "this app"
             return "Word for \(name)"
-        case .suggestions:
+        case .suggestions, .learned:
             return ""
         }
     }
@@ -1395,6 +1466,8 @@ struct SettingsView: View {
             return "\(name) — \(entry?.terms.count ?? 0) words"
         case .suggestions:
             return "Suggested"
+        case .learned:
+            return "Learned"
         }
     }
 
@@ -1404,7 +1477,7 @@ struct SettingsView: View {
             return settings.dictionaryWords
         case .app(let id):
             return settings.appDictionaries.first(where: { $0.id == id })?.terms ?? []
-        case .suggestions:
+        case .suggestions, .learned:
             return []
         }
     }
@@ -1429,7 +1502,7 @@ struct SettingsView: View {
             settings.removeDictionaryWord(word)
         case .app(let id):
             settings.removeAppDictionaryTerm(id: id, term: word)
-        case .suggestions:
+        case .suggestions, .learned:
             return
         }
         publishDictionaryChange()
@@ -1543,7 +1616,7 @@ struct SettingsView: View {
             settings.addDictionaryWord(term)
         case .app(let id):
             settings.addAppDictionaryTerm(id: id, raw: term)
-        case .suggestions:
+        case .suggestions, .learned:
             return
         }
         newDictionaryTerm = ""
@@ -1724,12 +1797,15 @@ private enum DictionaryDestination: Hashable, Identifiable {
     case app(UUID)
     /// Words suggested from the dictation log. Dev only.
     case suggestions
+    /// Fixes learned from Learn From Selection. Dev only.
+    case learned
 
     var id: String {
         switch self {
         case .everyApp: return "every"
         case .app(let id): return id.uuidString
         case .suggestions: return "suggestions"
+        case .learned: return "learned"
         }
     }
 }

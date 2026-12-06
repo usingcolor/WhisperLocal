@@ -143,6 +143,7 @@ targets:
       - path: WhisperLocal/State/DictationLogExport.swift
       - path: WhisperLocal/State/RelatedTakeScoring.swift
       - path: WhisperLocal/State/TermCandidates.swift
+      - path: WhisperLocal/State/CorrectionLearning.swift
       - path: WhisperLocal/Services/FocusedWindowTitle.swift
       - path: WhisperLocal/State/AutoContext.swift
       - path: WhisperLocal/State/AutoContextUpdateQueue.swift

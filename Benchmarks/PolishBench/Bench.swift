@@ -20,6 +20,7 @@ enum Bench {
       judge    Compare each engine with the anchor, using judge models.
       report   Rebuild the summary from a run's outputs and verdicts.
       prompt   Print what an engine is sent for one case.
+      probe    Send one request and print the provider's raw response and token counts.
       validate Check the case file against itself before spending money on it.
       engines  List engine names.
 

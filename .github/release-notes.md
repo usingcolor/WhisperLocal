@@ -1,7 +1,5 @@
 Apple Silicon only (M1 or later). Open the DMG and drag WhisperLocal into Applications.
 
-<!-- The placeholder line below is replaced by .github/workflows/release.yml
-     with the real signing state of this build. Do not hand-write it here. -->
 {{SIGNING_SECTION}}
 
 Then grant Microphone and Accessibility. Transcription runs on Apple Speech by default on macOS 26 (Whisper / Parakeet are optional). Gemma 4 polish is optional (~2.7 GB) from Settings.
@@ -21,58 +19,6 @@ Then grant Microphone and Accessibility. Transcription runs on Apple Speech by d
 - A refreshed app icon.
 
 Apple Intelligence learns names containing capitals or digits; type names in scripts such as Korean, Japanese or Chinese into Context. Gemma can use notes but does not learn automatic topics. Cloud learning makes a second request to your selected cleanup provider with the take, context and app name. Your audio stays on your Mac.
-
-<!-- 0.2.5 preparation — 2026-10-02
-Publication is ON HOLD until the maintainer explicitly approves. Do not push a public
-release tag or publish a draft yet. The release workflow creates drafts only.
-
-Scope: automatic context, the unified Context editor, 90% HUD background default,
-and the dictation/cleanup/log reliability fixes. Volunteer data sharing, related
-takes, term suggestions and window-title capture remain Dev-only.
-
-Verification and local candidate:
-- Final 373-test suite passed after the UI revision, none skipped, with an isolated synthetic localhost sharing
-  server. Includes consent withdrawal, duplicate submissions, export and deletion.
-- Release app 0.2.5 (24), public bundle ID, built and Developer ID signed with
-  hardened runtime, timestamp and the declared entitlements; signatures verified.
-- dist/WhisperLocal-0.2.5-arm64.dmg passed hdiutil verification. Not notarized yet.
-- Release metadata and workflow shell guards passed; both benchmark tools built.
-- Context and log native UI checked in light and dark appearances using synthetic
-  data. Keyboard save/discard, focused-note removal, empty state, log search and
-  clear confirmation passed. Fixed stale array bindings that crashed discard.
-  The eight context draft tests passed again; Dev 0.2.5 (24) is installed locally.
-- Demo fixture validated. Apple Intelligence and GPT-6 Luna each retained Joaquin
-  through ten intervening takes, but both left the walking probe unchanged.
-  No controls harmed in the plain or separate arms of these synthetic replays.
-Before public distribution: review the candidate, verify dictation and Context
-on the Mac, notarize and staple the final DMG, then obtain publication approval.
-Hold the new demo out of the public README and release announcement until a
-revised example passes the app pipeline. The files remain for revision. The video
-is an illustration, not a screen recording; do not imply every engine fixes every
-name. Release source is frozen on codex/release-0.2.5 for draft review. Public
-tagging and publication remain on hold until explicitly approved.
-
-Deferred volunteer sharing — do not enable in the public 0.2.5 bundle:
-P1: bind credentials, enrollment and consent to a canonical server origin. The
-editable server address currently reuses the existing token/consent at any new
-HTTPS address. Review redirects so text cannot follow a redirect to another
-origin. Re-enroll explicitly if the destination changes.
-P1: make consent version changes require renewed opt-in; the current store only
-checks whether improve is present. Serialize or cancel uploads when consent,
-redaction, exclusion settings or deletion change during an in-flight request.
-The UI currently disables Stop Sharing while busy, despite promising immediate
-withdrawal. Prove this with delayed-server tests and offline/restart tests.
-P1: verify the actual volunteer service's access control, export, erasure and
-retention, including any backups and training consumers. The repository contains
-only a localhost test server; it has no retention purge and its dashboard has no
-authentication. A client test cannot certify the deployed service.
-P2: measure redaction in the supported languages and make its limitations clear;
-Korean names currently remain. Make manual review the default before considering
-automatic sharing beyond the private trial. Avoid absolute removal promises.
-P2: validate queued-file recovery, endpoint migration and enrollment interrupted
-by Keychain failures. Track acceptance receipts and consent applied to each take.
-Keep training consent separate and enforce it in downstream consumers.
--->
 
 ## 0.2.4
 

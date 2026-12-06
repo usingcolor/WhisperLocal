@@ -207,7 +207,7 @@ Most of the interesting logic — text cleanup, prompt assembly, audio chunking,
 - **More dictation languages.** Language support depends on the selected transcription and cleanup engines. The benchmark has 103 English and 22 Korean cases; other languages need more coverage. Adding cases is as useful as code.
 - **Documentation.** If something here confused you, that's a bug in this file.
 
-Before a PR: run `xcodegen generate` and the `PolishTests` scheme, add a test when you fix a behavior, keep changes focused, and never commit API keys or signing identities.
+Before a PR: run `xcodegen generate`, the `PolishTests` scheme and `python3 scripts/check-repo.py` (it rejects committed keys and team IDs, and doc numbers that no longer match the code), add a test when you fix a behavior, and keep changes focused.
 
 <details>
 <summary>Project layout</summary>

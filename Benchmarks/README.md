@@ -24,19 +24,8 @@ Keys are never written to disk by the benchmark and never appear in its output.
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `run` | Polish every case with every engine, score the code checks, print the table |
-| `judge` | Compare each engine head to head with the anchor, both orders, by judge models |
-| `report` | Rebuild the summary from saved outputs and verdicts (free; nothing is re-run) |
-| `validate` | Score every answer key against its own case's rules — run this after editing cases |
-| `prompt` | Print exactly what one engine is sent for one case |
-| `probe` | Send one request and print the provider's raw response: stop reason, token counts |
-| `engines` | List engine names |
-
-Useful flags: `--pilot` (ten cases), `--half tune|test`, `--category korean`,
-`--only <ids>`, `--repeats N`, `--parallel N`, `--fresh` (ignore the cache),
-`--name <run>`.
+`scripts/polish-bench.sh help` lists every command and flag (`scripts/check-repo.py`
+fails if a command is missing from it). Run `validate` after editing cases.
 
 Every output is cached under `Benchmarks/results/cache/`, keyed by a hash of the
 exact prompt the engine was sent. Change the app's prompts and the cache misses;
@@ -49,20 +38,12 @@ an LLM that cannot beat filler-stripping is not worth the wait. `apple` is Apple
 Intelligence, `gemma` is Gemma 4 E2B, and every other name is a cloud model id
 straight from the app's own catalog.
 
-`--engines oss` adds four open-weight models the app does not ship, to answer
-whether the on-device slot is worth changing: `qwen3-4b`
-(`mlx-community/Qwen3-4B-Instruct-2507-4bit`, ~2.3 GB), `ministral-3b`
-(`mlx-community/Ministral-3-3B-Instruct-2512-4bit`, ~2.8 GB), `granite-4-micro`
-(`mlx-community/granite-4.0-h-micro-4bit`, ~1.8 GB) and `llama-3.2-3b`
-(`mlx-community/Llama-3.2-3B-Instruct-4bit`, ~1.8 GB). The first three are
-Apache-2.0; Llama 3.2 is ungated but under Meta's community licence, so it is here
-as a comparison point rather than as something the app could ship without a licence
-review. All are 4-bit MLX conversions, and each runs through the app's own
-`GemmaMLXPolisher` with only the weights swapped — same prompt, same token budget,
-same greedy decode — so their wait times can be read against `gemma` directly.
-They are not in `all`: each is a download of a few GB, so ask for them by name or
-as `oss`. A thinking model cannot be added here without more work; one that opens
-a `<think>` block will trip the output cap and the take will read as a failure.
+`--engines oss` adds open-weight models the app does not ship (ids in
+`Engines.swift`), to answer whether the on-device slot is worth changing. Each runs
+through the app's own `GemmaMLXPolisher` with only the weights swapped, so wait
+times read directly against `gemma`. Check each model's licence before treating it
+as shippable. They are not in `all`: each is a download of a few GB. A thinking
+model cannot be added without more work; a `<think>` block trips the output cap.
 
 ## Cases
 

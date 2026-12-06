@@ -92,7 +92,7 @@ struct TargetAppContext: Sendable, Equatable {
             return .terminal
         }
         if matches(id, n, ids: [
-            "com.tinyspeck.slackmacgap", "com.hnc.discord", "com.openai.chat",
+            "com.tinyspeck.slackmacgap", "com.hnc.discord", "com.openai.chat", "com.openai.codex",
             "com.anthropic.claudefordesktop", "net.whatsapp.whatsapp",
             "com.apple.ichat", "com.apple.MobileSMS", "ru.keepcoder.telegram"
         ], names: ["slack", "discord", "chatgpt", "claude", "messages", "telegram", "whatsapp"]) {
@@ -151,7 +151,7 @@ final class TextInserter {
 
     /// Electron / Chromium apps where AXSet selected-text often returns success and types nothing
     /// (Cursor, Slack, Chrome, VS Code, …).
-    nonisolated private static let clipboardFirstBundleIDs: Set<String> = [
+    nonisolated static let clipboardFirstBundleIDs: Set<String> = [
         "com.anysphere.sand",              // Cursor (Anysphere)
         "com.anysphere.cursor",
         "com.todesktop.230313mzl4w4u92",   // Cursor (older id)

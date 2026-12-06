@@ -123,6 +123,13 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
                 self?.controller.clearAllContext()
             })
         }
+        if CorrectionLearning.isEnabled, controller.settings.learnFromCorrections {
+            // The menu closes before the action runs, and a menu-bar menu never
+            // takes focus from the app the fixed text is selected in.
+            menu.addItem(ActionItem("Learn From Selection (⌃⇧L)") { [weak self] in
+                Task { @MainActor in await self?.controller.learnFromSelection() }
+            })
+        }
         menu.addItem(.separator())
 
         let updater = AppUpdater.shared

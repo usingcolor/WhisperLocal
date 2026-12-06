@@ -135,6 +135,7 @@
 		9FA043417D7203024F242192 /* LanguageCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8E562A03F345275BFEC6A25 /* LanguageCoordinator.swift */; };
 		9FE9D7AE9066C3D236AED277 /* DeadlineExecutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9ABA1DB644EEF11774E455C /* DeadlineExecutor.swift */; };
 		A07420EBDC49E36718B57BDF /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70C1F2CDCF651E6A566A6D8D /* main.swift */; };
+		A1CD8EC440DAC7BDBBAF358C /* CorrectionLearningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B98D60EDBBF18256DB9B372 /* CorrectionLearningTests.swift */; };
 		A2E42C73CB6EC1F334ACE67F /* AppUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F293F5BB80064BB9F9A755B /* AppUpdater.swift */; };
 		A60E15B7A875AD281EBA2167 /* LocalLLMPolisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 952854698DE0B29BA5C9B04D /* LocalLLMPolisher.swift */; };
 		AA3163AD3184ED2DED91AFCF /* DeadlineExecutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9ABA1DB644EEF11774E455C /* DeadlineExecutor.swift */; };
@@ -143,6 +144,7 @@
 		ACAF76996E8C668DA5DD5B75 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38C1D3FD905430B8186554D /* PermissionManager.swift */; };
 		ACDF4257E090B5ECF7FBA95D /* CloudModelCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 285457187AB8A99CEE67EBD3 /* CloudModelCatalog.swift */; };
 		AFE6E12444DBB3BA2C3D510C /* ContextEditorDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECDE2560F1827CEFCBD1D4A4 /* ContextEditorDraft.swift */; };
+		B00A063DE5DCD1C563DE5C80 /* CorrectionLearning.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDD094B00B9A3B3A0E8B94DA /* CorrectionLearning.swift */; };
 		B1D64CFE2C0FABC6720B622F /* DictationLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C627BF10D2B7C3284F755F0 /* DictationLogStore.swift */; };
 		B45C43E6C4A753ED6637E28B /* FocusedWindowTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C095EC2F2FCF9F9544214233 /* FocusedWindowTitle.swift */; };
 		B474AFF7201F677F3A0E94D0 /* GemmaMLXPolisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB256320A449D858060B134 /* GemmaMLXPolisher.swift */; };
@@ -181,6 +183,7 @@
 		E5DF2A0A9AFD02FD96EA30DA /* AudioInputUnit.swift in Sources */ = {isa = PBXBuildFile; fileRef = D08151FF557D39AC6F8295BD /* AudioInputUnit.swift */; };
 		E637C0364C6B7436ED7BC5E5 /* WhisperModelCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC12346147D91F1FD4A604E2 /* WhisperModelCacheTests.swift */; };
 		E820580F3575573BCEB2457D /* AutoContextUpdateQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 214BA0AA68930D5CAFEB05AF /* AutoContextUpdateQueue.swift */; };
+		EBD0AEDAE23CB34A824ABC09 /* CorrectionLearning.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDD094B00B9A3B3A0E8B94DA /* CorrectionLearning.swift */; };
 		F121F271D84DD01C33863B95 /* AppUpdateFeedNotesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6828EC728370A6D11C4B77D5 /* AppUpdateFeedNotesTests.swift */; };
 		F318E4D5AEF9087182BAFE0C /* HotKeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F44C4928A4E716CB8E7823B2 /* HotKeyManager.swift */; };
 		F4C3CE0FA33D73AC4444CF46 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = A99161BEE11539679C79444C /* FluidAudio */; };
@@ -221,6 +224,7 @@
 		3711BFF5E9F6F19E30941906 /* WhisperLocal.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WhisperLocal.entitlements; sourceTree = "<group>"; };
 		38492DD6FC7E7B4828DC5DE4 /* AudioInputRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioInputRoute.swift; sourceTree = "<group>"; };
 		38ADAC703311FF92E61C5EF2 /* DictationLogExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationLogExportTests.swift; sourceTree = "<group>"; };
+		3B98D60EDBBF18256DB9B372 /* CorrectionLearningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorrectionLearningTests.swift; sourceTree = "<group>"; };
 		3FD7BCA370B0A64EFE693B5A /* AppIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIdentity.swift; sourceTree = "<group>"; };
 		3FF821741A31A5B67B9A346E /* HUDPlacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUDPlacement.swift; sourceTree = "<group>"; };
 		435324015BC35AEEC0DC93D2 /* LongTakeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LongTakeTests.swift; sourceTree = "<group>"; };
@@ -293,6 +297,7 @@
 		D5FD290323891D2418C4C407 /* Checks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Checks.swift; sourceTree = "<group>"; };
 		DC12346147D91F1FD4A604E2 /* WhisperModelCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhisperModelCacheTests.swift; sourceTree = "<group>"; };
 		DCFDFA4E1C92A8DDA98C67A3 /* PolishChunker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolishChunker.swift; sourceTree = "<group>"; };
+		DDD094B00B9A3B3A0E8B94DA /* CorrectionLearning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorrectionLearning.swift; sourceTree = "<group>"; };
 		E264BB46E5D1D9F35541C8C1 /* AutoContextUpdateQueueTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoContextUpdateQueueTests.swift; sourceTree = "<group>"; };
 		E98A3D822AC9524A9D7D1910 /* AppleSpeechASR.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSpeechASR.swift; sourceTree = "<group>"; };
 		E9ABA1DB644EEF11774E455C /* DeadlineExecutor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeadlineExecutor.swift; sourceTree = "<group>"; };
@@ -345,6 +350,7 @@
 				6F1D00F287B552A8D998E4AC /* AutoContext.swift */,
 				214BA0AA68930D5CAFEB05AF /* AutoContextUpdateQueue.swift */,
 				ECDE2560F1827CEFCBD1D4A4 /* ContextEditorDraft.swift */,
+				DDD094B00B9A3B3A0E8B94DA /* CorrectionLearning.swift */,
 				9EF77C3436FCE6467A460A87 /* DataSharingPayload.swift */,
 				82901B5EE70F6DC7803E670A /* DataSharingStore.swift */,
 				094325BD00C73626F5A7D8BF /* DictationController.swift */,
@@ -462,6 +468,7 @@
 				E264BB46E5D1D9F35541C8C1 /* AutoContextUpdateQueueTests.swift */,
 				D02094467E1587FC75CCC8A7 /* CloudFallbackTests.swift */,
 				F2206B13C6B14088F8B941A4 /* ContextEditorDraftTests.swift */,
+				3B98D60EDBBF18256DB9B372 /* CorrectionLearningTests.swift */,
 				50538160BACBA37B7C7584D5 /* DataSharingTests.swift */,
 				4D68F2C43C6E9E6E07D85722 /* DeadlineExecutorTests.swift */,
 				38ADAC703311FF92E61C5EF2 /* DictationLogExportTests.swift */,
@@ -744,6 +751,8 @@
 				8D5FFBBE4122E24EC20BBBC0 /* CloudModelCatalog.swift in Sources */,
 				030C074E2E6E31D713C83263 /* ContextEditorDraft.swift in Sources */,
 				BA121CEEB1E5CF2284D1564D /* ContextEditorDraftTests.swift in Sources */,
+				EBD0AEDAE23CB34A824ABC09 /* CorrectionLearning.swift in Sources */,
+				A1CD8EC440DAC7BDBBAF358C /* CorrectionLearningTests.swift in Sources */,
 				11A2EDC1FFD38832C68FFC3D /* DataSharingPayload.swift in Sources */,
 				BC9A8D90F58E97FB98FE993F /* DataSharingTests.swift in Sources */,
 				9FE9D7AE9066C3D236AED277 /* DeadlineExecutor.swift in Sources */,
@@ -810,6 +819,7 @@
 				ACDF4257E090B5ECF7FBA95D /* CloudModelCatalog.swift in Sources */,
 				6FB0B5A5D50FED38A04FE09E /* ContextEditor.swift in Sources */,
 				AFE6E12444DBB3BA2C3D510C /* ContextEditorDraft.swift in Sources */,
+				B00A063DE5DCD1C563DE5C80 /* CorrectionLearning.swift in Sources */,
 				571807275B9EC9D7C607306C /* DataSharingPayload.swift in Sources */,
 				067DB30D472F39DFF4FE5B0C /* DataSharingStore.swift in Sources */,
 				37CF51246580FBD979FA17F8 /* DataSharingView.swift in Sources */,

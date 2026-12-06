@@ -168,6 +168,10 @@ final class SettingsStore: ObservableObject {
     /// this one. A switch so the trial can be compared with it off; it goes when
     /// the trial is decided.
     @Published var useRelatedTakes: Bool { didSet { persist(useRelatedTakes, key: "useRelatedTakes") } }
+    /// Dev only: learn from text the speaker fixed and handed back with
+    /// Learn From Selection (⌃⇧L) — rules after two identical fixes, and the
+    /// fixed take as the polish example. Off stops applying rules too.
+    @Published var learnFromCorrections: Bool { didSet { persist(learnFromCorrections, key: "learnFromCorrections") } }
     /// Keep a few topics of what you are working on for polish,
     /// updated after each take is pasted — by the cloud model in a second
     /// request, or by Apple Intelligence on this Mac. See `AutoContext`.
@@ -389,6 +393,7 @@ final class SettingsStore: ObservableObject {
         allowHUDDrag = defaults.object(forKey: "allowHUDDrag") as? Bool ?? false
         includeRecentPolishLogs = defaults.object(forKey: "includeRecentPolishLogs") as? Bool ?? false
         useRelatedTakes = defaults.object(forKey: "useRelatedTakes") as? Bool ?? true
+        learnFromCorrections = defaults.object(forKey: "learnFromCorrections") as? Bool ?? true
         useAutoContext = defaults.object(forKey: "useAutoContext") as? Bool ?? true
         recentPolishLogCountRaw = defaults.object(forKey: "recentPolishLogCount") as? Int
             ?? CleanupPrompt.defaultRecentPolishLogCount

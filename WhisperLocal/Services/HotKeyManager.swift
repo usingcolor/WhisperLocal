@@ -94,6 +94,8 @@ final class HotKeyManager: ObservableObject {
     var onRelease: (() -> Void)?
     var onCancel: (() -> Void)?
     var onOpenContext: (() -> Void)?
+    /// ⌃⇧L, Dev only: learn from the fixed text the speaker has selected.
+    var onLearnFromSelection: (() -> Void)?
     /// Shift pressed while a take is running. `true` = context, `false` = paste. Can flip either way.
     var onIntentModifierChanged: ((Bool) -> Void)?
 
@@ -295,9 +297,19 @@ final class HotKeyManager: ObservableObject {
     }
 
     @discardableResult
+    /// ⌃⇧L. Fixed rather than a setting while correction learning is a Dev trial.
+    nonisolated static func isLearnShortcut(keyCode: UInt16, flags: NSEvent.ModifierFlags) -> Bool {
+        keyCode == UInt16(kVK_ANSI_L)
+            && flags.intersection([.control, .shift, .command, .option, .function]) == [.control, .shift]
+    }
+
     func handleKeyPress(keyCode: UInt16, flags: NSEvent.ModifierFlags, isRepeat: Bool = false) -> Bool {
         if contextShortcut.matches(keyCode: keyCode, flags: flags) {
             if !isRepeat { onOpenContext?() }
+            return true
+        }
+        if Self.isLearnShortcut(keyCode: keyCode, flags: flags), onLearnFromSelection != nil {
+            if !isRepeat { onLearnFromSelection?() }
             return true
         }
         guard keyCode == UInt16(kVK_Escape) else { return false }

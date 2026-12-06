@@ -192,6 +192,11 @@ final class DictationController: ObservableObject {
         hud.onOpenContext = {
             WindowOpener.shared.open(title: "Context", id: "context")
         }
+        if CorrectionLearning.isEnabled {
+            hotKey.onLearnFromSelection = { [weak self] in
+                Task { @MainActor in await self?.learnFromSelection() }
+            }
+        }
         hud.onCancel = { [weak self] in
             // The same path Escape takes. `abandonProcessing` was wrong for a take
             // still recording: it cancels the work but never stops the recorder or
@@ -667,6 +672,11 @@ final class DictationController: ObservableObject {
             }
             let examples = await polishExamples(for: raw, appName: targetAppName)
             guard canContinue(generation) else { return }
+            // Learned fixes go in before polish, so the model reads the right
+            // word, and again after, so it cannot undo them. The log keeps
+            // what was heard, so a corrected take still shows the mishearing.
+            let rules = learnedRules
+            let learnedRaw = CorrectionLearning.apply(rules, to: raw)
             let relatedTakeIDs = examples.relatedIDs
             // Snapshot: what this take was shown is what the log should say.
             let contextGeneration = autoContextUpdates.generation
@@ -680,11 +690,16 @@ final class DictationController: ObservableObject {
                 },
                 recentDictations: examples.prompt
             )
-                .runChunked(raw, targetApp: targetApp)
+                .runChunked(learnedRaw.text, targetApp: targetApp)
             guard canContinue(generation), !result.isCancelled else { return }
-            let output = result.text
+            let learnedOutput = CorrectionLearning.apply(rules, to: result.text)
+            let output = learnedOutput.text
             lastPolished = output
             lastStages = result.stages
+            let appliedRules = Set((learnedRaw.applied + learnedOutput.applied).map(\.id))
+            if !appliedRules.isEmpty {
+                lastStages.append("learned:\(appliedRules.count)")
+            }
             lastCleanupNote = result.cleanupNote
             rememberSessionContextUse(relevant: result.contextRelevant)
             // Filled in by the update after the paste; see updateAutoContext.
@@ -852,7 +867,7 @@ final class DictationController: ObservableObject {
             isOnline: { NetworkReachability.shared.isOnline },
             enableTextCleanup: settings.enableTextCleanup,
             language: takeLanguage,
-            dictionary: CleanupPrompt.mergedDictionary(settings.dictionaryWords),
+            dictionary: CleanupPrompt.mergedDictionary(settings.dictionaryWords + learnedRules.map(\.to)),
             personalContext: settings.cleanupPersonalContext,
             recentDictations: recentDictations ?? recentDictationsForPolish(),
             sessionIntent: sessionIntentOverride ?? liveSessionIntent(),
@@ -1097,7 +1112,19 @@ final class DictationController: ObservableObject {
     /// with the switch off from one that simply found nothing.
     private func polishExamples(for raw: String, appName: String?) async -> (prompt: String, relatedIDs: [UUID]?) {
         guard RelatedTakeIndex.isEnabled, settings.useRelatedTakes, settings.shouldIncludeRecentPolishLogs else {
-            return (recentDictationsForPolish(), nil)
+            guard learnsFromCorrections, settings.shouldIncludeRecentPolishLogs else {
+                return (recentDictationsForPolish(), nil)
+            }
+            let cloud = settings.hasUsableCloudPolish
+            let count = cloud
+                ? settings.recentPolishLogCount
+                : min(settings.recentPolishLogCount, CleanupPrompt.onDeviceRecentExampleLimit)
+            let chosen = withCorrectedTakes(log.recentPolishEntries(limit: count), raw: raw)
+            let prompt = CleanupPrompt.formatRecentDictations(
+                chosen.map(DictationLogStore.example),
+                maxCharsPerSide: cloud ? CleanupPrompt.cloudRecentMaxCharsPerSide : CleanupPrompt.onDeviceRecentMaxCharsPerSide
+            )
+            return (prompt, nil)
         }
         let cloud = settings.hasUsableCloudPolish
         let count = cloud
@@ -1122,14 +1149,83 @@ final class DictationController: ObservableObject {
                 logger.info("related takes: \(found.joined(separator: " | "), privacy: .private)")
             }
         }
-        let chosen = (Array(recent.prefix(count - related.count)) + related)
+        let picked = (Array(recent.prefix(count - related.count)) + related)
             .sorted { $0.date > $1.date }
-            .map(DictationLogStore.example)
+        let chosen = withCorrectedTakes(picked, raw: raw).map(DictationLogStore.example)
         let prompt = CleanupPrompt.formatRecentDictations(
             chosen,
             maxCharsPerSide: cloud ? CleanupPrompt.cloudRecentMaxCharsPerSide : CleanupPrompt.onDeviceRecentMaxCharsPerSide
         )
         return (prompt, related.map(\.id))
+    }
+
+    // MARK: - Learning from corrections (Dev)
+
+    private var learnsFromCorrections: Bool {
+        CorrectionLearning.isEnabled && settings.learnFromCorrections
+    }
+
+    private var learnedRules: [LearnedRule] {
+        learnsFromCorrections ? CorrectionStore.shared.rules : []
+    }
+
+    private func withCorrectedTakes(_ chosen: [DictationLogEntry], raw: String) -> [DictationLogEntry] {
+        guard learnsFromCorrections else { return chosen }
+        return CorrectionLearning.withCorrectedTakes(chosen, corrected: log.correctedEntries(limit: 300), raw: raw)
+    }
+
+    /// ⌃⇧L: the speaker fixed a pasted take by hand, selected the fixed text
+    /// and asked the app to learn from it. Matched against the last few takes,
+    /// since they may have dictated again before fixing the earlier one.
+    func learnFromSelection() async {
+        guard CorrectionLearning.isEnabled else { return }
+        guard !isBusyProcessing, phase != .recording, phase != .waitingForMic else { return }
+        guard settings.learnFromCorrections else {
+            flashLearnResult(error: "Learning is off in Settings")
+            return
+        }
+        guard let selection = await TextInserter.shared.readSelection() else {
+            flashLearnResult(error: "Select the fixed text first")
+            return
+        }
+        let candidates = log.entries
+            .lazy
+            .filter { $0.outcome == .success && !$0.polished.isEmpty }
+            .prefix(20)
+        var best: (entry: DictationLogEntry, fix: CorrectionLearning.Fix)?
+        for entry in candidates {
+            guard let fix = CorrectionLearning.fix(pasted: entry.finalText, selection: selection) else { continue }
+            if best == nil || fix.changedFraction < best!.fix.changedFraction {
+                best = (entry, fix)
+            }
+        }
+        guard let best else {
+            let unchanged = candidates.contains {
+                CorrectionLearning.changedFraction(pasted: $0.finalText, corrected: selection) == 0
+            }
+            flashLearnResult(error: unchanged ? "Nothing changed" : "Doesn't match a recent take")
+            return
+        }
+        // Edits against the latest wording, so a second fix to the same take
+        // counts only what changed; the stored correction is the whole take.
+        log.recordCorrection(best.fix.corrected, for: best.entry.id)
+        let turnedOn = CorrectionStore.shared.record(best.fix.edits, takeID: best.entry.id)
+        if let rule = turnedOn.first {
+            flashLearnResult(note: "Learned: \(rule.from) → \(rule.to)")
+        } else {
+            let count = best.fix.edits.count
+            flashLearnResult(note: count == 1 ? "Remembered 1 fix" : "Remembered \(count) fixes")
+        }
+        logger.info("learned from correction: \(best.fix.edits.map { "\($0.from)→\($0.to)" }.joined(separator: " | "), privacy: .private)")
+    }
+
+    private func flashLearnResult(note: String? = nil, error: String? = nil) {
+        hud.update(phase: .processing)
+        if let error {
+            hud.flashError(error)
+        } else {
+            hud.flashSuccess(note: note)
+        }
     }
 
     /// Request-time only. Never written into Settings → System prompt.

@@ -12,8 +12,21 @@ jobs:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
+      # Pinned: XcodeGen's output changes between releases (2.49 adds
+      # buildArchitectures to every scheme), and the drift check below compares
+      # against a project generated locally. Bump with the local copy.
       - name: Install XcodeGen
-        run: brew install xcodegen
+        env:
+          XCODEGEN_VERSION: 2.46.0
+          XCODEGEN_SHA256: 4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
+          echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: XcodeGen version
+        run: xcodegen --version
       - name: Repository rules
         run: |
           python3 scripts/check-repo.py

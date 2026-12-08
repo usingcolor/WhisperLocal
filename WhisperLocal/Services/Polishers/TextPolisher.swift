@@ -125,6 +125,22 @@ enum PolishTimeouts {
     static let appleIntelligence: TimeInterval = 20
     static let gemma: TimeInterval = 20
     static let cloud: TimeInterval = 30
+
+    /// Cloud polish and the cloud context update send through this session.
+    ///
+    /// `URLRequest.timeoutInterval` only limits how long a request may sit idle,
+    /// so a provider that keeps sending a byte now and then held a take far past
+    /// 30s on `URLSession.shared`, whose total limit is seven days. The resource
+    /// timeout caps the whole request; it fails as `URLError.timedOut`, which the
+    /// pipeline treats as the provider being down and falls back on-device.
+    static let cloudSession = makeCloudSession(timeout: cloud)
+
+    static func makeCloudSession(timeout: TimeInterval) -> URLSession {
+        let configuration = URLSessionConfiguration.default
+        configuration.timeoutIntervalForRequest = timeout
+        configuration.timeoutIntervalForResource = timeout
+        return URLSession(configuration: configuration)
+    }
 }
 
 enum PolisherError: LocalizedError {

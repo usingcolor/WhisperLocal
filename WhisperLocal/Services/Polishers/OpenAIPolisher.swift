@@ -95,7 +95,7 @@ struct OpenAIPolisher: TextPolisher, CloudAsking {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
         request.timeoutInterval = PolishTimeouts.cloud
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await PolishTimeouts.cloudSession.data(for: request)
         return (data, (response as? HTTPURLResponse)?.statusCode ?? -1)
     }
 }
